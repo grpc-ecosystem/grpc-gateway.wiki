@@ -5,7 +5,7 @@ First you need to install the [Go language](https://golang.org/dl/).
     wget -N https://storage.googleapis.com/golang/go1.8.1.windows-amd64.msi
     msiexec /i go1.8.1.windows-amd64.msi /passive /promptrestart
 
-Then you need to install [ProtocolBuffers 3.0.0-beta-3](https://github.com/google/protobuf/releases) or later. Use the windows release while no native cygwin protoc with version is available yet. 
+Then you need to install [ProtocolBuffers 3.0.0-beta-3](https://github.com/google/protobuf/releases) or later. Use the windows release while no native cygwin protoc with version 3 is available yet. 
 
     wget -N https://github.com/google/protobuf/releases/download/v3.2.0/protoc-3.2.0-win32.zip`
     7z x protoc-3.2.0-win32.zip -o/usr/local/
