@@ -1,5 +1,4 @@
-# Cygwin
-
+![cygwin-logo](https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Cygwin_logo.svg/145px-Cygwin_logo.svg.png)
 ## Installation
 First you need to install the [Go language](https://golang.org/dl/).
 
@@ -57,7 +56,10 @@ Adjust steps 3, 5 and 7 like this. protoc expects native windows paths.
     protoc -I. -I$(cygpath -w /usr/local/include) -I${GOPATH}/src -I${GOPATH}/src/github.com/grpc-ecosystem/grpc-gateway/third_party/googleapis --grpc-gateway_out=logtostderr=true:. ./path/to/your_service.proto
     protoc -I. -I$(cygpath -w /usr/local/include) -I${GOPATH}/src -I${GOPATH}/src/github.com/grpc-ecosystem/grpc-gateway/third_party/googleapis --swagger_out=logtostderr=true:. ./path/to/your_service.proto
 
-Then `cd` into the directory where your entry-point `main.go` file is located and run `go get -v`.
+Then `cd` into the directory where your entry-point `main.go` file is located and run
+
+    go get -v
+
 This will fail like during the Installation. Look for all lines starting with `# cd .; ` and copy and paste these lines into your shell and change the clone destination directories.
 
     git clone https://go.googlesource.com/net $(cygpath -u $GOPATH)/src/golang.org/x/net
@@ -66,4 +68,8 @@ This will fail like during the Installation. Look for all lines starting with `#
 
 Once the clone operations are finished the `go get -v` commands shouldn't give you an error anymore.
 
-The run `go install` to compile and install your grpc-gateway service into `$GOPATH/bin`.
+The run 
+
+    go install
+ 
+to compile and install your grpc-gateway service into `$GOPATH/bin`.
