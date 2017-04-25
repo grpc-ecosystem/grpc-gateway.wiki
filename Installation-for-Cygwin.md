@@ -19,9 +19,9 @@ Then you need to setup your Go workspace. Create the workspace dir.
 
 From an elevated cmd.exe prompt set the GOPATH variable in windows and add the `$GOPATH/bin` directory to your path using `reg add` instead of `setx` because [setx can truncated your PATH variable to 1024 characters](https://encrypted.google.com/search?hl=en&q=setx%20truncates%20PATH%201024#safe=off&hl=en&q=setx+truncated+PATH+1024).
 
-    setx GOPATH c:/path/to/your/cygwin/home/user/go /M
+    setx GOPATH c:\path\to\your\cygwin\home\user\go /M
     set pathkey="HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Session Manager\Environment"
-    for /F "usebackq skip=2 tokens=2*" %A IN (`reg query %pathkey% /v Path`) do (reg add %pathkey% /f /v Path /t REG_SZ /d "%B;c:/path/to/your/cygwin/home/user/go/bin")
+    for /F "usebackq skip=2 tokens=2*" %A IN (`reg query %pathkey% /v Path`) do (reg add %pathkey% /f /v Path /t REG_SZ /d "%B;c:\path\to\your\cygwin\home\user\go\bin")
 
 Then `go get -u -v` the following packages:
 
@@ -33,7 +33,7 @@ This will probably fail with similar output.
 
     github.com/grpc-ecosystem/grpc-gateway (download)
     # cd .; git clone https://github.com/grpc-ecosystem/grpc-gateway C:\path\to\your\cygwin\home\user\go\src\github.com\grpc-ecosystem\grpc-gateway
-    Cloning into 'C:\path\to\your\cygwin\home\user\\go\src\github.com\grpc-ecosystem\grpc-gateway'...
+    Cloning into 'C:\path\to\your\cygwin\home\user\go\src\github.com\grpc-ecosystem\grpc-gateway'...
     fatal: Invalid path '/home/user/go/C:\path\to\your\cygwin\home\user\go\src\github.com\grpc-ecosystem\grpc-gateway': No such file or directory
     package github.com/grpc-ecosystem/grpc-gateway/protoc-gen-grpc-gateway: exit status 128
 
