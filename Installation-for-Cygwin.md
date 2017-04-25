@@ -68,7 +68,7 @@ This will fail like during the Installation. Look for all lines starting with `#
 
 Once the clone operations are finished the `go get -v` commands shouldn't give you an error anymore.
 
-The run 
+Then run 
 
     go install
  
