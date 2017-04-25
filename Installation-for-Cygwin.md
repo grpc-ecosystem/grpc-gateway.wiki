@@ -17,7 +17,7 @@ Then you need to setup your Go workspace. Create the workspace dir.
     mkdir /home/user/go/pkg
     mkdir /home/user/go/src
 
-From an elevated cmd.exe prompt set the GOPATH variable in windows and add the the $GOPATH/bin directory to your path using `reg add` instead of `setx` because [setx can truncated your PATH variable to 1024 characters](https://encrypted.google.com/search?hl=en&q=setx%20truncates%20PATH%201024#safe=off&hl=en&q=setx+truncated+PATH+1024).
+From an elevated cmd.exe prompt set the GOPATH variable in windows and add the `$GOPATH/bin` directory to your path using `reg add` instead of `setx` because [setx can truncated your PATH variable to 1024 characters](https://encrypted.google.com/search?hl=en&q=setx%20truncates%20PATH%201024#safe=off&hl=en&q=setx+truncated+PATH+1024).
 
     setx GOPATH c:/path/to/your/cygwin/home/user/go /M
     set pathkey="HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Session Manager\Environment"
