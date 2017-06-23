@@ -44,8 +44,8 @@ You might want to keep the behavior of the current marshaler but change only a m
    	"net/http"
 
    	"github.com/grpc-ecosystem/grpc-gateway/runtime"
-	"github.com/golang/protobuf/proto"
-	"golang.org/x/net/context"
+   	"github.com/golang/protobuf/proto"
+   	"golang.org/x/net/context"
    )
 
    func forwardCheckoutResp(ctx context.Context, mux *ServeMux, marshaler Marshaler, w http.ResponseWriter, req *http.Request, resp proto.Message, opts ...func(context.Context, http.ResponseWriter, proto.Message) error) {
