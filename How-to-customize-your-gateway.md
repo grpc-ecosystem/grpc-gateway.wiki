@@ -48,7 +48,7 @@ You might want to keep the behavior of the current marshaler but change only a m
 	"golang.org/x/net/context"
    )
 
-   func myForwarder(ctx context.Context, mux *ServeMux, marshaler Marshaler, w http.ResponseWriter, req *http.Request, resp proto.Message, opts ...func(context.Context, http.ResponseWriter, proto.Message) error) {
+   func forwardCheckoutResp(ctx context.Context, mux *ServeMux, marshaler Marshaler, w http.ResponseWriter, req *http.Request, resp proto.Message, opts ...func(context.Context, http.ResponseWriter, proto.Message) error) {
    	if someCondition(resp) {
    		http.Error(w, "not enough credit", http. StatusPaymentRequired)
    		return
@@ -57,6 +57,6 @@ You might want to keep the behavior of the current marshaler but change only a m
    }
    
    func init() {
-   	forward_MyService_Checkout_0 = myForwarder
+   	forward_MyService_Checkout_0 = forwardCheckoutResp
    }
    ```
