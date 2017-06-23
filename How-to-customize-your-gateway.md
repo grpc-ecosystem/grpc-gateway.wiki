@@ -30,6 +30,29 @@ You might not like [the default mapping rule](http://godoc.org/github.com/grpc-e
 # Mapping from gRPC server metadata to HTTP response headers
 ditto. Use [`WithOutgoingHeaderMatcher`](http://godoc.org/github.com/grpc-ecosystem/grpc-gateway/runtime#WithOutgoingHeaderMatcher)
 
+# Mutate response messages or set response headers
+You might want to return a subset of response fields as HTTP response headers; 
+You might want to simply set an application-specific token in a header.
+Or you might want to mutate the response messages to be returned.
+
+1. Write a filter function.
+   ```go
+   func myFilter(ctx context.Context, w http.ResponseWriter, resp proto.Message) error {
+   	w.Headers.Set("X-My-Tracking-Token", resp.Token)
+   	resp.Token = ""
+   	return nil
+   }
+   ```
+2. Register the filter with [`WithForwardResponseOption`](http://godoc.org/github.com/grpc-ecosystem/grpc-gateway/runtime#WithForwardResponseOption)
+   
+   e.g.
+   ```go
+   mux := runtime.NewServeMux(runtime.WithForwardResponseOption(myFilter))
+   ```
+
+# Error handler
+http://mycodesmells.com/post/grpc-gateway-error-handler
+
 # Replace a response forwarder per method
 You might want to keep the behavior of the current marshaler but change only a message forwarding of a certain API method.
 
