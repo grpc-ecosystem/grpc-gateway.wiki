@@ -34,7 +34,7 @@ ditto. Use [`WithOutgoingHeaderMatcher`](http://godoc.org/github.com/grpc-ecosys
 You might want to keep the behavior of the current marshaler but change only a message forwarding of a certain API method.
 
 1. write a custom forwarder which is compatible to [`ForwardResponseMessage`](http://godoc.org/github.com/grpc-ecosystem/grpc-gateway/runtime#ForwardResponseMessage) or [`ForwardResponseStream`](http://godoc.org/github.com/grpc-ecosystem/grpc-gateway/runtime#ForwardResponseStream).
-2. Overwrite the default forwarder of the method with your one.
+2. replace the default forwarder of the method with your one.
 
    e.g. add `forwarder_overwrite.go` into the go package of the generated code,
    ```go
