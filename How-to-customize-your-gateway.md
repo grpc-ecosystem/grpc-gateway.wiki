@@ -38,7 +38,7 @@ Or you might want to mutate the response messages to be returned.
 1. Write a filter function.
    ```go
    func myFilter(ctx context.Context, w http.ResponseWriter, resp proto.Message) error {
-   	w.Headers.Set("X-My-Tracking-Token", resp.Token)
+   	w.Header().Set("X-My-Tracking-Token", resp.Token)
    	resp.Token = ""
    	return nil
    }
